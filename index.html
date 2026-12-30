@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abyss Accounts — Sign In &amp; Create Account</title>
+    <meta name="description" content="One free Abyss ID for Abyss Launcher (PC & Android) and Abyss Essentials Minecraft mod. Powered by Supabase." />
+    <meta name="theme-color" content="#0A0A0D" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">A</div>
+        <div>
+          <div class="brand-name">ABYSS ACCOUNTS</div>
+          <div class="brand-sub">PC · Android · Minecraft Mod</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span id="apiBadge" class="status-pill checking">Checking API…</span>
+        <span class="free-pill">100% FREE</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- Auth View -->
+      <section id="authView" class="card auth-card">
+        <div class="hero-copy">
+          <h1>One Abyss ID.<br /><span>Play Everywhere.</span></h1>
+          <p>Sign in or create your free account for <strong>Abyss Launcher PC</strong>, <strong>Abyss Launcher Android</strong>, and <strong>Abyss Essentials</strong> in-game friends, chat &amp; P2P world hosting.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button id="tabLogin" class="tab active" role="tab" type="button">Sign In</button>
+          <button id="tabRegister" class="tab" role="tab" type="button">Create Account</button>
+          <button id="tabReset" class="tab" role="tab" type="button">Reset Password</button>
+        </div>
+
+        <div id="alertBox" class="alert hidden" role="alert"></div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="form" autocomplete="on">
+          <label class="field">
+            <span>Email, Username, or Abyss ID</span>
+            <input id="loginIdentifier" type="text" placeholder="you@email.com or ABY-XXXX-XXXX" required autocomplete="username" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="pw-wrap">
+              <input id="loginPassword" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <button id="loginBtn" class="btn primary" type="submit">Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="form hidden" autocomplete="on">
+          <label class="field">
+            <span>Username <small id="userHint" class="hint"></small></span>
+            <input id="regUsername" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" placeholder="YourGamerTag" required autocomplete="nickname" />
+          </label>
+          <label class="field">
+            <span>Email Address</span>
+            <input id="regEmail" type="email" placeholder="you@email.com" required autocomplete="email" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="pw-wrap">
+              <input id="regPassword" type="password" minlength="6" maxlength="128" placeholder="At least 6 characters" required autocomplete="new-password" />
+              <button type="button" class="pw-toggle" data-target="regPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <button id="registerBtn" class="btn primary" type="submit">Create Free Account</button>
+          <p class="micro">If email confirmation is enabled on Supabase, click the link sent to your inbox before signing in on PC, Android, or Minecraft.</p>
+        </form>
+
+        <!-- Reset Password Form -->
+        <form id="resetForm" class="form hidden">
+          <label class="field">
+            <span>Account Email</span>
+            <input id="resetEmail" type="email" placeholder="you@email.com" required autocomplete="email" />
+          </label>
+          <button id="resetBtn" class="btn primary" type="submit">Send Reset Link</button>
+        </form>
+
+        <div class="divider"></div>
+        <div class="dl-row">
+          <a class="dl-chip" href="https://github.com/Abhayni/AbyssLauncher-PC/releases/latest" target="_blank" rel="noopener">PC Launcher ↓</a>
+          <a class="dl-chip" href="https://github.com/Abhayni/AbyssLauncher/releases/latest" target="_blank" rel="noopener">Android Launcher ↓</a>
+          <a class="dl-chip" href="https://github.com/Abhayni/AbyssEssentials/releases/latest" target="_blank" rel="noopener">Essentials Mod ↓</a>
+        </div>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashView" class="hidden dash">
+        <div class="card profile-card">
+          <div class="profile-head">
+            <div id="avatarBadge" class="avatar">A</div>
+            <div class="profile-meta">
+              <h2 id="profileName">Player</h2>
+              <div class="id-line">
+                <code id="profileAbyssId">ABY-XXXX-XXXX</code>
+                <button id="copyIdBtn" class="btn ghost xs" type="button">Copy ID</button>
+              </div>
+              <div id="profileEmail" class="muted small"></div>
+            </div>
+            <div class="profile-actions">
+              <button id="refreshBtn" class="btn ghost sm" type="button">Refresh</button>
+              <button id="signOutBtn" class="btn danger sm" type="button">Sign Out</button>
+            </div>
+          </div>
+
+          <div id="dashAlert" class="alert hidden" role="alert"></div>
+
+          <div class="session-box">
+            <div>
+              <strong>Use this login in Minecraft / Launchers</strong>
+              <p class="muted small">Sign in with this same email/username &amp; password inside Abyss Launcher PC, Android, or the in-game Abyss Login screen — or copy the session token below for manual import.</p>
+            </div>
+            <div class="btn-group">
+              <button id="copyTokenBtn" class="btn ghost sm" type="button">Copy Session Token</button>
+              <button id="copySessionJsonBtn" class="btn primary sm" type="button">Copy session.json</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <h3>Friends</h3>
+              <span id="friendCount" class="count-pill">0</span>
+            </div>
+            <form id="addFriendForm" class="inline-form">
+              <input id="addFriendInput" type="text" placeholder="Username or ABY-XXXX-XXXX" required />
+              <button class="btn primary sm" type="submit">Add</button>
+            </form>
+            <div id="friendsList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <h3>Requests &amp; Invites</h3>
+              <span id="reqCount" class="count-pill">0</span>
+            </div>
+            <div id="requestsList" class="list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <h3>Downloads &amp; Quick Links</h3>
+          </div>
+          <div class="dl-row">
+            <a class="dl-chip" href="https://github.com/Abhayni/AbyssLauncher-PC/releases/latest" target="_blank" rel="noopener">Abyss Launcher PC ↓</a>
+            <a class="dl-chip" href="https://github.com/Abhayni/AbyssLauncher/releases/latest" target="_blank" rel="noopener">Abyss Launcher Android ↓</a>
+            <a class="dl-chip" href="https://github.com/Abhayni/AbyssEssentials/releases/latest" target="_blank" rel="noopener">Abyss Essentials Mod (1.20.1–1.21.11) ↓</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Powered by <strong>Supabase</strong> (<code>ap-south-1</code> Mumbai) · Direct P2P + STUN Multiplayer · Zero Paid Tiers
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

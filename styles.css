@@ -489,3 +489,25 @@ body {
 .hidden {
   display: none !important;
 }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.stat-box .stat-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e6f4ff;
+}
+.stat-box .stat-lbl {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 2px;
+}

@@ -40,6 +40,7 @@
           <button id="tabReset" class="tab" role="tab" type="button">Reset Password</button>
         </div>
 
+        <div id="pendingCodeBanner" class="alert ok hidden"></div>
         <div id="alertBox" class="alert hidden" role="alert"></div>
 
         <!-- Sign In Form -->
@@ -129,6 +130,20 @@
           </div>
         </div>
 
+        <div class="card" id="verifyServerCard">
+          <div class="card-title">
+            <h3>Verify Minecraft Server Login</h3>
+            <span id="codeStatePill" class="count-pill">WAITING_FOR_LOGIN</span>
+          </div>
+          <p class="muted small" style="margin-bottom:10px;">Using OptiFine, Vanilla, or a client without Abyss Launcher? Enter the 8-character connection code shown on your Minecraft screen to join automatically.</p>
+          <form id="verifyCodeForm" class="inline-form">
+            <input id="verifyCodeInput" type="text" maxlength="12" placeholder="AB7K-9M2P" style="text-transform:uppercase;letter-spacing:0.08em;font-family:monospace;" required />
+            <button id="verifyCodeBtn" class="btn primary sm" type="submit">Verify &amp; Join</button>
+          </form>
+          <div id="verifyCodeMeta" class="muted small" style="margin-top:8px;"></div>
+          <div id="verifyCodeAlert" class="alert hidden" style="margin-top:10px;" role="alert"></div>
+        </div>
+
         <div class="grid-2">
           <div class="card">
             <div class="card-title">
@@ -151,6 +166,26 @@
           </div>
         </div>
 
+        <div class="card" id="sessionsCard">
+          <div class="card-title">
+            <h3>Devices &amp; Active Sessions</h3>
+            <button id="revokeAllBtn" class="btn danger sm" type="button">Revoke All</button>
+          </div>
+          <div id="sessionsList" class="list"></div>
+        </div>
+
+        <div class="card hidden" id="adminDashCard">
+          <div class="card-title">
+            <h3>Security Dashboard (Admin)</h3>
+            <button id="refreshAdminBtn" class="btn ghost sm" type="button">Refresh Stats</button>
+          </div>
+          <div id="adminSummaryGrid" class="stats-grid"></div>
+          <div class="inline-form" style="margin-top:12px;">
+            <input id="adminFilterInput" type="text" placeholder="Filter by player, outcome, or method…" />
+          </div>
+          <div id="adminAttemptsList" class="list" style="margin-top:10px;max-height:260px;overflow-y:auto;"></div>
+        </div>
+
         <div class="card">
           <div class="card-title">
             <h3>Downloads &amp; Quick Links</h3>
@@ -169,5 +204,6 @@
     </footer>
 
     <script src="./app.js"></script>
+    <script src="./secure-auth.js"></script>
   </body>
 </html>
